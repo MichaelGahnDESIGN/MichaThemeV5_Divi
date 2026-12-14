@@ -6,3 +6,4 @@
 - Prüfung beim Aktivieren: ist Divi älter als 5, wird zurück auf das vorherige Theme geschaltet und ein Hinweis gezeigt
 - Tests dafür
 - Vorschaubild als Platzhalter
+- Theme-Ordner heißt `michachildv5`, Lizenztext liegt mit im Ordner

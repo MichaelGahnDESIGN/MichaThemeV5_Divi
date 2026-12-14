@@ -20,7 +20,7 @@ Sichere deine Seite, bevor du etwas änderst. Die meisten Webhoster haben dafür
 
 ## Schritt 4: Child-Theme installieren
 
-1. `michatheme-v5-divi.zip` herunterladen. Noch gibt es keine fertige Version.
+1. `michachildv5.zip` herunterladen. Noch gibt es keine fertige Version.
 2. Wieder **Theme hinzufügen**, **Theme hochladen**.
 3. Datei auswählen, **Jetzt installieren**, **Aktivieren**.
 

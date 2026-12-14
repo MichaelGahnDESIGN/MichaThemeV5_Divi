@@ -66,18 +66,18 @@ add_action('admin_init', 'mt_divi_pruefen');
 function mt_divi_hinweis(string $version, bool $zurueckgewechselt): void
 {
     $text = sprintf(
-        __('MichaChildV5 braucht Divi 5 oder neuer. Installiert ist Version %s.', 'michatheme-v5-divi'),
-        $version !== '' ? $version : __('unbekannt', 'michatheme-v5-divi')
+        __('MichaChildV5 braucht Divi 5 oder neuer. Installiert ist Version %s.', 'michachildv5'),
+        $version !== '' ? $version : __('unbekannt', 'michachildv5')
     );
     $danach = $zurueckgewechselt
-        ? __('Dein vorheriges Theme ist wieder aktiv. Bitte aktualisiere zuerst Divi und aktiviere das Child-Theme dann noch einmal.', 'michatheme-v5-divi')
-        : __('Bitte aktiviere ein anderes Theme und aktualisiere Divi.', 'michatheme-v5-divi');
+        ? __('Dein vorheriges Theme ist wieder aktiv. Bitte aktualisiere zuerst Divi und aktiviere das Child-Theme dann noch einmal.', 'michachildv5')
+        : __('Bitte aktiviere ein anderes Theme und aktualisiere Divi.', 'michachildv5');
 
     printf(
         '<div class="notice notice-error"><p><strong>%s</strong> %s</p><p><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></p></div>',
         esc_html($text),
         esc_html($danach),
         esc_url('https://www.elegantthemes.com/'),
-        esc_html__('Divi bei Elegant Themes', 'michatheme-v5-divi')
+        esc_html__('Divi bei Elegant Themes', 'michachildv5')
     );
 }

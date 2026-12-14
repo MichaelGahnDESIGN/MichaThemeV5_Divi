@@ -32,7 +32,7 @@ Deine Anpassungen bleiben so erhalten, wenn Divi ein Update bekommt.
 
 ### Teil 2: Das Child-Theme
 
-1. Lade die Datei `michatheme-v5-divi.zip` herunter (gibt es, sobald die erste Version erschienen ist, unter „Releases“ rechts auf dieser Seite).
+1. Lade die Datei `michachildv5.zip` herunter (gibt es, sobald die erste Version erschienen ist, unter „Releases“ rechts auf dieser Seite).
 2. Öffne wieder **Design → Themes → Theme hinzufügen → Theme hochladen**.
 3. Wähle die Datei, klicke **Jetzt installieren**, dann **Aktivieren**.
 

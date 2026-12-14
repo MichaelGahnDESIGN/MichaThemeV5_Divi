@@ -3,7 +3,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ziel = Path(__file__).resolve().parent.parent / "michatheme-v5-divi" / "screenshot.png"
+ziel = Path(__file__).resolve().parent.parent / "michachildv5" / "screenshot.png"
 schwarz, weiss, rot = (22, 24, 28), (255, 255, 255), (200, 22, 26)
 
 bild = Image.new("RGB", (1200, 900), schwarz)

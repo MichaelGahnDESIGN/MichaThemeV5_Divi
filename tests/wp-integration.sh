@@ -35,7 +35,7 @@ for _ in $(seq 1 60); do
 done
 [ "$bereit" = 1 ] || { echo "WordPress startet nicht"; exit 1; }
 
-docker cp "$HIER/michatheme-v5-divi" "$ID-wp:/var/www/html/wp-content/themes/"
+docker cp "$HIER/michachildv5" "$ID-wp:/var/www/html/wp-content/themes/"
 
 # Attrappe mit beliebiger Versionsnummer
 attrappe() {
@@ -51,19 +51,19 @@ VORHER="$(wpc option get stylesheet)"
 
 # Divi zu alt
 attrappe 4.27.4
-wpc theme activate michatheme-v5-divi >/dev/null
+wpc theme activate michachildv5 >/dev/null
 AUSGABE="$(wpc --user=1 eval 'mt_divi_pruefen(); do_action("admin_notices");')"
 pruefe "Divi 4: altes Theme wieder aktiv" "$(wpc option get stylesheet)" "$VORHER"
 pruefe "Divi 4: Hinweis da" "$(printf '%s' "$AUSGABE" | grep -c 'elegantthemes.com' || true)" "1"
 
 # Divi 5
 attrappe 5.16.0
-wpc theme activate michatheme-v5-divi >/dev/null
+wpc theme activate michachildv5 >/dev/null
 AUSGABE="$(wpc --user=1 eval 'mt_divi_pruefen(); do_action("admin_notices");')"
-pruefe "Divi 5: Child bleibt aktiv" "$(wpc option get stylesheet)" "michatheme-v5-divi"
+pruefe "Divi 5: Child bleibt aktiv" "$(wpc option get stylesheet)" "michachildv5"
 pruefe "Divi 5: kein Hinweis" "$(printf '%s' "$AUSGABE" | grep -c 'elegantthemes.com' || true)" "0"
 
 SEITE="$(docker exec "$ID-wp" curl -s -H 'Host: localhost' http://127.0.0.1/)"
-pruefe "style.css mit eigener Version" "$(printf '%s' "$SEITE" | grep -c 'michatheme-v5-divi/style.css?ver=0.1.0' || true)" "1"
+pruefe "style.css mit eigener Version" "$(printf '%s' "$SEITE" | grep -c 'michachildv5/style.css?ver=0.1.0' || true)" "1"
 
 [ "$fehler" = 0 ] && echo "Integrationstest grün" || { echo "Integrationstest ROT"; exit 1; }

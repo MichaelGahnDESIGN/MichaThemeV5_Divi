@@ -24,7 +24,7 @@ function welt(array $anders = []): void
 {
     $GLOBALS['wp'] = array_merge([
         'divi'       => '5.16.0',
-        'da'         => ['michatheme-v5-divi', 'Divi', 'vorher', 'twentytwentyfive'],
+        'da'         => ['michachildv5', 'Divi', 'vorher', 'twentytwentyfive'],
         'optionen'   => [],
         'gewechselt' => [],
         'actions'    => [],
@@ -35,7 +35,7 @@ function welt(array $anders = []): void
 
 function add_action(string $hook, callable $fn, int $prio = 10, int $args = 1): void { $GLOBALS['wp']['actions'][$hook][] = $fn; }
 function get_template(): string { return 'Divi'; }
-function get_stylesheet(): string { return 'michatheme-v5-divi'; }
+function get_stylesheet(): string { return 'michachildv5'; }
 function wp_get_theme(?string $slug = null): WP_Theme
 {
     $slug ??= get_stylesheet();
@@ -53,7 +53,7 @@ function esc_html__(string $t, string $d = ''): string { return esc_html($t); }
 function esc_url(string $t): string { return $t; }
 
 welt();
-require __DIR__ . '/../michatheme-v5-divi/inc/version-check.php';
+require __DIR__ . '/../michachildv5/inc/version-check.php';
 $hooks = $GLOBALS['wp']['actions'];
 
 $fehler = 0;
@@ -109,12 +109,12 @@ welt(['divi' => '4.27.4']);
 aktivieren(null);
 pruefe('Ohne vorheriges Theme: WordPress-Standard', $GLOBALS['wp']['gewechselt'] === ['twentytwentyfive']);
 
-welt(['divi' => '4.27.4', 'da' => ['michatheme-v5-divi', 'Divi', 'twentytwentyfive']]);
+welt(['divi' => '4.27.4', 'da' => ['michachildv5', 'Divi', 'twentytwentyfive']]);
 aktivieren(new WP_Theme('vorher'));
 pruefe('Vorheriges gelöscht: WordPress-Standard', $GLOBALS['wp']['gewechselt'] === ['twentytwentyfive']);
 
-welt(['divi' => '4.27.4', 'da' => ['michatheme-v5-divi', 'Divi']]);
-aktivieren(new WP_Theme('michatheme-v5-divi'));
+welt(['divi' => '4.27.4', 'da' => ['michachildv5', 'Divi']]);
+aktivieren(new WP_Theme('michachildv5'));
 pruefe('Nie zurück auf sich selbst, dann Divi', $GLOBALS['wp']['gewechselt'] === ['Divi']);
 
 welt(['divi' => '4.27.4']);

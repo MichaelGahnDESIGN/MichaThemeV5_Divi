@@ -18,6 +18,6 @@ function mt_divi_styles(): void
         $styles->registered['divi-style-child']->ver = $version;
         return;
     }
-    wp_enqueue_style('michatheme-v5-divi', get_stylesheet_uri(), [], $version);
+    wp_enqueue_style('michachildv5', get_stylesheet_uri(), [], $version);
 }
 add_action('wp_enqueue_scripts', 'mt_divi_styles', 20);
