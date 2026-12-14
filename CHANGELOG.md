@@ -1,0 +1,8 @@
+# Änderungen
+
+## 0.1.0 (noch nicht veröffentlicht)
+
+- Grundgerüst des Child-Themes für Divi 5
+- Prüfung beim Aktivieren: ist Divi älter als 5, wird zurück auf das vorherige Theme geschaltet und ein Hinweis gezeigt
+- Tests dafür
+- Vorschaubild als Platzhalter

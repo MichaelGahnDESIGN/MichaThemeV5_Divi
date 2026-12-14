@@ -1,0 +1,69 @@
+# MichaChildV5
+
+Ein Zusatz-Design („Child-Theme“) für **Divi 5** in WordPress.
+Farben: Schwarz, Weiß und Rot.
+
+> **Stand: in Arbeit.** Es gibt noch keine fertige Version zum Herunterladen.
+> Das Grundgerüst steht, die Gestaltung folgt.
+
+## Was ist ein Child-Theme?
+
+WordPress braucht ein „Theme“, das ist das Aussehen deiner Seite.
+Ein Child-Theme („Kind-Theme“) setzt auf einem anderen Theme auf, hier auf Divi.
+Deine Anpassungen bleiben so erhalten, wenn Divi ein Update bekommt.
+
+**Wichtig:** Divi ist **nicht** dabei. Du musst Divi selbst kaufen.
+
+## Das brauchst du
+
+1. Eine WordPress-Seite (Version 6.4 oder neuer)
+2. PHP 8.0 oder neuer (das stellt dein Webhoster ein)
+3. **Divi 5** oder neuer von [Elegant Themes](https://www.elegantthemes.com/)
+
+## Installation Schritt für Schritt
+
+### Teil 1: Divi 5 kaufen und installieren (zuerst!)
+
+1. Gehe auf [elegantthemes.com](https://www.elegantthemes.com/) und kaufe eine Lizenz.
+2. Lade dort in deinem Konto die Datei `Divi.zip` herunter.
+3. Öffne in WordPress: **Design → Themes → Theme hinzufügen → Theme hochladen**.
+4. Wähle `Divi.zip`, klicke **Jetzt installieren**, dann **Aktivieren**.
+5. Prüfe unter **Design → Themes**, dass bei Divi eine Version ab 5.0 steht.
+
+### Teil 2: Das Child-Theme
+
+1. Lade die Datei `michatheme-v5-divi.zip` herunter (gibt es, sobald die erste Version erschienen ist, unter „Releases“ rechts auf dieser Seite).
+2. Öffne wieder **Design → Themes → Theme hinzufügen → Theme hochladen**.
+3. Wähle die Datei, klicke **Jetzt installieren**, dann **Aktivieren**.
+
+Fertig.
+
+## Fehlermeldungen
+
+| Du siehst | Das bedeutet | Das hilft |
+|---|---|---|
+| „Das übergeordnete Theme fehlt“ | Divi ist nicht installiert. | Erst Teil 1 machen. |
+| „braucht Divi 5 oder neuer“ | Dein Divi ist zu alt. Das vorherige Theme ist wieder aktiv. | Divi aktualisieren, dann noch einmal aktivieren. |
+
+Vor einem großen Divi-Update (von 4 auf 5) bitte eine Sicherung deiner Seite machen.
+
+## Für Entwickler
+
+```bash
+php tests/run.php
+```
+
+```bash
+bash tests/wp-integration.sh
+```
+
+Der zweite Test braucht Docker. Er nutzt eine leere Attrappe statt Divi.
+Eine `theme.json` hat das Child-Theme absichtlich noch nicht: Divi bringt eine eigene mit, und ohne eigene Werte würde eine zweite nichts verbessern.
+
+## Lizenz und Hinweise
+
+- Lizenz: GPL-2.0-or-later (Version 2 oder jede neuere), Text in [LICENSE](LICENSE).
+- Dieses Projekt ist nicht von Elegant Themes und wird nicht von dort unterstützt. „Divi“ ist eine Marke von Elegant Themes.
+- Sicherheitslücke gefunden? Siehe [SECURITY.md](SECURITY.md).
+
+Von [Michael Gahn DESIGN](https://michael-gahn.de)

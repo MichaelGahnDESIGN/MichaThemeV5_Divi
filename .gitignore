@@ -1,0 +1,8 @@
+# Zugangsdaten niemals
+.env
+.env.*
+# Kram
+.DS_Store
+dist/
+vendor/
+node_modules/
