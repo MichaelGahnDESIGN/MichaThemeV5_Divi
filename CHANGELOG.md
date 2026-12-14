@@ -7,3 +7,5 @@
 - Tests dafür
 - Vorschaubild als Platzhalter
 - Theme-Ordner heißt `michachildv5`, Lizenztext liegt mit im Ordner
+- Einrichtungsseite unter Design > MichaChildV5 (Seitenart, Hell/Dunkel)
+- Farben als CSS-Variablen `--mc5-…`, Umschalter über die Klasse `mc5-modus`

@@ -66,4 +66,12 @@ pruefe "Divi 5: kein Hinweis" "$(printf '%s' "$AUSGABE" | grep -c 'elegantthemes
 SEITE="$(docker exec "$ID-wp" curl -s -H 'Host: localhost' http://127.0.0.1/)"
 pruefe "style.css mit eigener Version" "$(printf '%s' "$SEITE" | grep -c 'michachildv5/style.css?ver=0.1.0' || true)" "1"
 
+# Einstellungen speichern + Seite in echtem WP
+AUSGABE="$(wpc --user=1 eval 'require_once ABSPATH . "wp-admin/includes/admin.php"; mc5_option_anmelden();
+  update_option("michachildv5", ["art" => "<b>", "modus" => "dunkel"]); echo implode(",", get_option("michachildv5")), "\n"; mc5_seite_zeigen();')"
+pruefe "Option wird gesäubert" "$(printf '%s' "$AUSGABE" | head -1)" "website,dunkel"
+pruefe "Einrichtungsseite da" "$(printf '%s' "$AUSGABE" | grep -c 'name="michachildv5\[modus\]"' || true)" "1"
+SEITE="$(docker exec "$ID-wp" curl -s -H 'Host: localhost' http://127.0.0.1/)"
+pruefe "Farbmodus Skript im Frontend" "$(printf '%s' "$SEITE" | grep -c 'assets/farbmodus.js?ver=' || true)" "1"
+
 [ "$fehler" = 0 ] && echo "Integrationstest grün" || { echo "Integrationstest ROT"; exit 1; }

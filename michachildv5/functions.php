@@ -6,6 +6,9 @@
 defined('ABSPATH') || exit;
 
 require_once get_stylesheet_directory() . '/inc/version-check.php';
+require_once get_stylesheet_directory() . '/inc/einstellungen.php';
+require_once get_stylesheet_directory() . '/inc/seite.php';
+require_once get_stylesheet_directory() . '/inc/farbmodus.php';
 
 /* style.css mit eigener Versionsnummer, damit der Browser nix altes zeigt */
 function mt_divi_styles(): void

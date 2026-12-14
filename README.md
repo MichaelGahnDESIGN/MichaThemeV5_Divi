@@ -38,6 +38,24 @@ Deine Anpassungen bleiben so erhalten, wenn Divi ein Update bekommt.
 
 Fertig.
 
+## Einrichten
+
+1. Öffne in WordPress: **Design → MichaChildV5**.
+2. **Was baust du?** Wähle Website, Landingpage oder Shop. „Shop“ geht nur, wenn das Plugin WooCommerce aktiv ist. Noch merkt sich das Theme nur deine Wahl, fertige Vorlagen dazu folgen.
+3. **Hell und dunkel:** Am Anfang steht „Aus“, dann bleibt alles wie in Divi.
+4. Klicke **Speichern**.
+
+### Knopf zum Umschalten für Besucher
+
+1. Setze im Divi Builder irgendwo einen **Button**.
+2. Öffne beim Button **Erweitert → CSS ID & Klassen**.
+3. Trage bei „CSS Klasse“ das Wort `mc5-modus` ein.
+4. Stelle unter **Design → MichaChildV5** bei „Hell und dunkel“ etwas anderes als „Aus“ ein.
+
+Die Wahl des Besuchers bleibt nur in seinem Browser gespeichert. Sie wird nirgends hingeschickt.
+
+Hinweis: Farben, die du in Divi selbst bei einzelnen Elementen eingestellt hast, ändern sich dabei nicht.
+
 ## Fehlermeldungen
 
 | Du siehst | Das bedeutet | Das hilft |
@@ -51,6 +69,10 @@ Vor einem großen Divi-Update (von 4 auf 5) bitte eine Sicherung deiner Seite ma
 
 ```bash
 php tests/run.php
+```
+
+```bash
+node tests/farbmodus.js
 ```
 
 ```bash

@@ -134,5 +134,7 @@ welt(['divi' => '4.27.4', 'ajax' => true]);
 aktivieren(new WP_Theme('vorher'));
 pruefe('Ajax: erstmal nichts', $GLOBALS['wp']['gewechselt'] === []);
 
+require __DIR__ . '/test-einrichten.php';
+
 echo PHP_EOL . ($anzahl - $fehler) . '/' . $anzahl . ' Tests grün' . PHP_EOL;
 exit($fehler === 0 ? 0 : 1);

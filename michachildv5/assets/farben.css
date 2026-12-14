@@ -1,0 +1,29 @@
+/* Farben MichaChildV5, für Plugins nutzbar als --mc5-... */
+:root{
+  --mc5-bg:#f5f6f7;
+  --mc5-flaeche:#fff;
+  --mc5-linie:#d9dce0;
+  --mc5-text:#16181c;
+  --mc5-leise:#464c54;
+  --mc5-rot:#c8161a;
+  --mc5-rot-text:#c8161a;
+  --mc5-auf-rot:#fff;
+}
+
+/* dunkel */
+:root[data-mc5="dunkel"]{
+  --mc5-bg:#1c1d20;
+  --mc5-flaeche:#242529;
+  --mc5-linie:#3b3d43;
+  --mc5-text:#ececee;
+  --mc5-leise:#b4b8be;
+  --mc5-rot:#c9282c;
+  --mc5-rot-text:#ff7f82;
+  color-scheme:dark;
+}
+
+/* Seite nur umfärben wenn Farbmodus an */
+:root[data-mc5] body{
+  background-color:var(--mc5-bg);
+  color:var(--mc5-text);
+}
