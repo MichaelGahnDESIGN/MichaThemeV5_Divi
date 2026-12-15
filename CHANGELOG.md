@@ -10,5 +10,5 @@
 - Einrichtungsseite unter Design > MichaChildV5 (Seitenart, Hell/Dunkel)
 - Farben als CSS-Variablen `--mc5-…`, Umschalter über die Klasse `mc5-modus`
 - Prüfung: sind die Google Fonts in Divi ausgeschaltet?
-- Vier Vorlagen (Header, Einstieg, drei Karten, Footer), per Knopf in die Divi-Bibliothek. Geprüft mit Divi 5.16.0.
+- Zwölf Vorlagen (3 Header, 6 Blöcke, 3 Footer), per Knopf in die Divi-Bibliothek, mit Empfehlung je Seitenart.
 - Im Visual Builder sind die Theme-Farben jetzt da (der Schalter bleibt dort aus).

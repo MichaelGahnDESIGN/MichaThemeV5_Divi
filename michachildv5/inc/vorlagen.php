@@ -7,10 +7,29 @@ function mc5_vorlagen(): array
 {
     return [
         'header-schlicht' => __('MC5 – Header schlicht', 'michachildv5'),
+        'header-mitte'    => __('MC5 – Header Mitte', 'michachildv5'),
+        'header-knopf'    => __('MC5 – Header mit Knopf', 'michachildv5'),
         'block-hero'      => __('MC5 – Einstieg', 'michachildv5'),
         'block-karten'    => __('MC5 – Drei Karten', 'michachildv5'),
+        'block-zeilen'    => __('MC5 – Zeilenliste', 'michachildv5'),
+        'block-fragen'    => __('MC5 – Fragen und Antworten', 'michachildv5'),
+        'block-zitat'     => __('MC5 – Zitat', 'michachildv5'),
+        'block-team'      => __('MC5 – Team', 'michachildv5'),
         'footer-spalten'  => __('MC5 – Footer mit Spalten', 'michachildv5'),
+        'footer-knopf'    => __('MC5 – Footer mit Schlussknopf', 'michachildv5'),
+        'footer-minimal'  => __('MC5 – Footer minimal', 'michachildv5'),
     ];
+}
+
+// welche passen zur gewählten Seitenart (nur ein Tipp, angelegt werden alle)
+function mc5_empfehlung(string $art): array
+{
+    $sets = [
+        'website' => ['header-schlicht', 'block-hero', 'block-karten', 'block-team', 'footer-spalten'],
+        'landing' => ['header-knopf', 'block-hero', 'block-zeilen', 'block-fragen', 'footer-knopf'],
+        'shop'    => ['header-mitte', 'block-hero', 'block-karten', 'block-fragen', 'footer-spalten'],
+    ];
+    return $sets[$art] ?? $sets['website'];
 }
 
 // gibt zurück wie viele neu dazu kamen, vorhandene bleiben unangefasst
@@ -62,7 +81,9 @@ function mc5_vorlagen_zeigen(): void
         $neu = (int) $_GET['mc5_neu'];
         echo '<div class="notice notice-success inline"><p>' . esc_html(sprintf(__('Neu in der Divi-Bibliothek: %d', 'michachildv5'), $neu)) . '</p></div>';
     }
-    echo '<p>' . esc_html__('Header, Einstieg, drei Karten und Footer. Du findest sie danach im Divi Builder unter „Aus Bibliothek hinzufügen“.', 'michachildv5') . '</p>';
+    echo '<p>' . esc_html__('Drei Header, sechs Inhaltsblöcke und drei Footer. Sie liegen danach in der Divi-Bibliothek.', 'michachildv5') . '</p>';
+    $namen = array_intersect_key(mc5_vorlagen(), array_flip(mc5_empfehlung(mc5_einstellungen()['art'])));
+    echo '<p><strong>' . esc_html__('Passt zu deiner Wahl:', 'michachildv5') . '</strong> ' . esc_html(implode(', ', $namen)) . '</p>';
     echo '<form method="post" action="' . esc_attr(admin_url('admin-post.php')) . '">';
     echo '<input type="hidden" name="action" value="mc5_vorlagen">';
     wp_nonce_field('mc5_vorlagen');

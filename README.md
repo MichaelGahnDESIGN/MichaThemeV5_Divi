@@ -41,7 +41,7 @@ Fertig.
 ## Einrichten
 
 1. Öffne in WordPress: **Design → MichaChildV5**.
-2. **Was baust du?** Wähle Website, Landingpage oder Shop. „Shop“ geht nur, wenn das Plugin WooCommerce aktiv ist. Noch merkt sich das Theme nur deine Wahl, die Vorlagen sind vorerst für alle gleich.
+2. **Was baust du?** Wähle Website, Landingpage oder Shop. „Shop“ geht nur, wenn das Plugin WooCommerce aktiv ist. Noch merkt sich das Theme nur deine Wahl, die Wahl ändert nur, welche Vorlagen dir empfohlen werden.
 3. **Hell und dunkel:** Am Anfang steht „Aus“, dann bleibt alles wie in Divi.
 4. Klicke **Speichern**.
 
@@ -54,7 +54,13 @@ Fertig.
 3. **Abschnitt hinzufügen → Aus Bibliothek hinzufügen** und zum Beispiel „MC5 – Einstieg“ wählen.
 4. Texte anpassen und speichern.
 
-Es gibt: Header (mit Hell/Dunkel-Knopf), Einstieg, drei Karten und Footer. Die Menünamen können je nach Divi-Version und Sprache etwas anders heißen.
+Es gibt:
+
+- **Header** (alle mit Hell/Dunkel-Knopf): schlicht, Mitte, mit Knopf
+- **Blöcke:** Einstieg, drei Karten, Zeilenliste, Fragen und Antworten, Zitat, Team
+- **Footer:** Spalten, Schlussknopf, minimal
+
+Die Einrichtungsseite zeigt dir, welche davon zu deiner Seitenart passen. Die Menünamen können je nach Divi-Version und Sprache etwas anders heißen.
 
 ### Knopf zum Umschalten für Besucher
 

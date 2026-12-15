@@ -33,6 +33,38 @@ def abschnitt(titel, farbe, innen, *zeilen):
         }}}, *zeilen)
 
 
+def menue(mitte=False):
+    modul = {"decoration": {"background": d({"color": FLAECHE})}}
+    if mitte:
+        modul["advanced"] = {"text": {"text": d({"orientation": "center"})}}
+    return block("menu", {
+        "menu": {"decoration": {"font": {"font": d({"color": TEXT})}}},
+        "hamburgerMenuIcon": {"decoration": {"font": {"font": d({"color": TEXT})}}},
+        "menuMobile": {"decoration": {"background": d({"color": FLAECHE})}},  # sonst weiss im Dunkeln
+        "module": modul})
+
+
+def schalter(mitte=False):
+    return knopf("Hell / Dunkel", klasse="mc5-modus", rot=False, mitte=mitte)
+
+
+def fragen(*paare):
+    flaeche = {"decoration": {"background": d({"color": FLAECHE}), "font": {"font": d({"color": TEXT})}}}
+    teile = [block("accordion-item", {
+        "title": {"innerContent": d(f), "decoration": {"font": {"font": d({"color": TEXT})}}},
+        "content": {"innerContent": d(f"<p>{a}</p>"), "decoration": {"bodyFont": {"body": {"font": d({"color": LEISE})}}}},
+        "openToggle": flaeche, "closedToggle": flaeche}) for f, a in paare]
+    return block("accordion", {"openToggle": flaeche, "closedToggle": flaeche}, *teile)
+
+
+def linie():
+    return block("divider", {"divider": {"advanced": {"line": d({"color": "var(--mc5-linie)", "show": "on"})}}})
+
+
+def rechtliches(mitte=False):
+    return absatz('<p><a href="/impressum/">Impressum</a> <a href="/datenschutz/">Datenschutz</a></p>', mitte=mitte)
+
+
 def zeile(*spalten, mittig=False):
     n = len(spalten)
     layout = {"flexWrap": "nowrap"}
@@ -95,12 +127,16 @@ def karte(titel, text):
 VORLAGEN = {
     "header-schlicht": abschnitt("Header schlicht", FLAECHE, "18px", zeile(
         [ueberschrift("Dein Name", "h2", "24px", "22px")],
-        [knopf("Hell / Dunkel", klasse="mc5-modus", rot=False)],
-        [block("menu", {
-            "menu": {"decoration": {"font": {"font": d({"color": TEXT})}}},
-            "hamburgerMenuIcon": {"decoration": {"font": {"font": d({"color": TEXT})}}},
-            "menuMobile": {"decoration": {"background": d({"color": FLAECHE})}},  # sonst weiss im Dunkeln
-            "module": {"decoration": {"background": d({"color": FLAECHE})}}})],
+        # Menü ans Ende, sonst liegt der Knopf am Handy auf dem aufgeklappten Menü
+        [schalter()],
+        [menue()],
+        mittig=True)),
+    "header-mitte": abschnitt("Header Mitte", FLAECHE, "18px", zeile(
+        [ueberschrift("Dein Name", "h2", "28px", "24px", mitte=True), schalter(mitte=True), menue(mitte=True)])),
+    "header-knopf": abschnitt("Header mit Knopf", FLAECHE, "18px", zeile(
+        [ueberschrift("Dein Name", "h2", "24px", "22px")],
+        [schalter()],
+        [knopf("Jetzt anfragen", "/kontakt/")],
         mittig=True)),
     "footer-spalten": abschnitt("Footer Spalten", FLAECHE, "48px", zeile(
         [ueberschrift("Dein Name", "h3", "20px", "20px"), absatz("<p>Ein Satz darüber, was du machst.</p>")],
@@ -114,6 +150,31 @@ VORLAGEN = {
         [karte("Erster Vorteil", "Beschreibe kurz, was deine Besucher davon haben.")],
         [karte("Zweiter Vorteil", "Ein bis zwei Sätze reichen hier völlig aus.")],
         [karte("Dritter Vorteil", "Zum Schluss das, was dich von anderen unterscheidet.")])),
+    "block-zeilen": abschnitt("Block Zeilenliste", BG, "64px",
+        zeile([ueberschrift("Was ich für dich tue", "h2", "34px", "28px")]),
+        *[zeile([ueberschrift(t, "h3", "22px", "20px")], [absatz(f"<p>{x}</p>"), ]) + zeile([linie()]) for t, x in (
+            ("Erste Leistung", "Ein kurzer Satz, was darin steckt."),
+            ("Zweite Leistung", "Ein kurzer Satz, was darin steckt."),
+            ("Dritte Leistung", "Ein kurzer Satz, was darin steckt."))]),
+    "block-fragen": abschnitt("Block Fragen", BG, "64px", zeile(
+        [ueberschrift("Häufige Fragen", "h2", "34px", "28px"), fragen(
+            ("Was kostet das?", "Nenne hier ehrlich, womit man rechnen muss."),
+            ("Wie lange dauert es?", "Beschreibe den üblichen Ablauf in wenigen Sätzen."),
+            ("Wie erreiche ich dich?", "Sag, auf welchem Weg und wann du antwortest."))])),
+    "block-zitat": abschnitt("Block Zitat", FLAECHE, "96px", zeile(
+        [ueberschrift("„Hier steht ein echtes Zitat von jemandem, der es dir erlaubt hat.“", "h2", "30px", "24px", mitte=True),
+         absatz("<p>Name, Aufgabe</p>", mitte=True)])),
+    "block-team": abschnitt("Block Team", BG, "64px",
+        zeile([ueberschrift("Wer dahinter steht", "h2", "34px", "28px")]),
+        zeile([karte("Name", "Aufgabe und ein Satz zur Person.")],
+              [karte("Name", "Aufgabe und ein Satz zur Person.")],
+              [karte("Name", "Aufgabe und ein Satz zur Person.")])),
+    "footer-knopf": abschnitt("Footer mit Schlussknopf", FLAECHE, "64px", zeile(
+        [ueberschrift("Lass uns reden", "h2", "34px", "28px", mitte=True),
+         knopf("Jetzt anfragen", "/kontakt/", mitte=True),
+         rechtliches(mitte=True)])),
+    "footer-minimal": abschnitt("Footer minimal", FLAECHE, "20px", zeile(
+        [absatz("<p>Dein Name</p>")], [rechtliches()], mittig=True)),
 }
 
 if __name__ == "__main__":
