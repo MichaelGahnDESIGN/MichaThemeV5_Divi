@@ -5,18 +5,22 @@ const code = fs.readFileSync(path.join(__dirname, '../michachildv5/assets/farbmo
 function seite({ modus, gemerkt, geraetDunkel = false, gesperrt = false }) {
   const attr = {}, lager = gemerkt ? { 'mc5-modus': gemerkt } : {};
   let klick;
+  const knopf = {}; knopf.setAttribute = (k, v) => { knopf[k] = v; };
+  const fertig = [];
   const sperre = () => { if (gesperrt) throw new Error('gesperrt'); };
   vm.runInNewContext(code, {
     window: { mc5Modus: modus, matchMedia: () => ({ matches: geraetDunkel }) },
     localStorage: { getItem: k => { sperre(); return lager[k] ?? null; }, setItem: (k, v) => { sperre(); lager[k] = v; } },
     document: {
       documentElement: { setAttribute: (k, v) => { attr[k] = v; }, getAttribute: k => attr[k] },
-      addEventListener: (_, fn) => { klick = fn; },
+      addEventListener: (art, fn) => { if (art === 'click') klick = fn; else fertig.push(fn); },
+      querySelectorAll: () => [knopf],
     },
   });
   let verhindert = false;
   const druecke = (trifft = true) => klick({ target: { closest: () => (trifft ? {} : null) }, preventDefault: () => { verhindert = true; } });
-  return { modus: () => attr['data-mc5'], lager, druecke, verhindert: () => verhindert };
+  fertig.forEach(fn => fn());
+  return { gedrueckt: () => knopf['aria-pressed'], modus: () => attr['data-mc5'], lager, druecke, verhindert: () => verhindert };
 }
 
 let fehler = 0;
@@ -36,5 +40,10 @@ pruefe('Klick auf Knopf schaltet und merkt', s.modus() === 'dunkel' && s.lager['
 const p = seite({ modus: 'hell', gesperrt: true });
 p.druecke();
 pruefe('Speicher gesperrt: schaltet trotzdem', p.modus() === 'dunkel');
+
+const a = seite({ modus: 'hell' });
+pruefe('aria-pressed beim Laden', a.gedrueckt() === 'false');
+a.druecke();
+pruefe('aria-pressed nach Klick', a.gedrueckt() === 'true');
 
 process.exit(fehler ? 1 : 0);

@@ -55,6 +55,7 @@ function mc5_seite_zeigen(): void
     ];
 
     echo '<div class="wrap"><h1>MichaChildV5</h1>';
+    settings_errors(); // unter Design kommt die Meldung nicht von alleine
     echo '<form method="post" action="options.php">';
     settings_fields('michachildv5');
     echo '<table class="form-table" role="presentation">';
@@ -69,7 +70,7 @@ function mc5_seite_zeigen(): void
         echo '</select></td></tr>';
     }
     echo '</table>';
-    echo '<p>' . esc_html__('Zum Umschalten für Besucher: gib einem Divi-Button die CSS-Klasse mc5-modus.', 'michachildv5') . '</p>';
+    echo '<p>' . esc_html__('Zum Umschalten für Besucher: gib einem Divi-Button die CSS-Klasse mc5-modus. Er wirkt nur, wenn hier nicht „Aus“ steht, und ändert vorerst nur die Farbwerte --mc5-…, noch nicht die ganze Seite.', 'michachildv5') . '</p>';
     submit_button();
     echo '</form>';
 

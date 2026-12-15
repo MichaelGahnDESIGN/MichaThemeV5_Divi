@@ -9,6 +9,7 @@ function add_filter(string $hook, callable $fn, int $prio = 10, int $args = 1): 
 function add_theme_page(...$a): void { $GLOBALS['wp']['seite'] = $a; }
 function register_setting(string $g, string $n, array $a = []): void { $GLOBALS['wp']['setting'] = [$g, $n, $a]; }
 function settings_fields(string $g): void { echo '<input type="hidden" name="option_page" value="' . $g . '">'; }
+function settings_errors(): void { echo '<!--meldung-->'; }
 function submit_button(): void { echo '<button>Speichern</button>'; }
 function esc_attr(string $t): string { return htmlspecialchars($t, ENT_QUOTES); }
 function selected($a, $b): void { if ($a === $b) { echo ' selected'; } }
@@ -35,7 +36,7 @@ foreach ([
         pruefe("Farbe $selektor --mc5-$name", str_contains($block($selektor), "--mc5-$name:$wert;"));
     }
 }
-pruefe('Seitenfarbe nur mit data-mc5', str_contains($css, ':root[data-mc5] body') && ! preg_match('/^body\s*\{/m', $css));
+pruefe('Theme färbt die Seite nicht um (Divi Flächen bleiben weiß)', ! preg_match('/\bbody\b[^{}]*\{/', $css));
 
 foreach (['einstellungen', 'seite', 'farbmodus'] as $datei) {
     if (! is_file("$theme/inc/$datei.php")) {
@@ -70,6 +71,7 @@ pruefe('Option wird gesäubert', ($GLOBALS['wp']['setting'][2]['sanitize_callbac
 pruefe('Speichern mit gleichem Recht', isset($GLOBALS['filter']['option_page_capability_michachildv5']) && $GLOBALS['filter']['option_page_capability_michachildv5']('manage_options') === 'edit_theme_options');
 $html = seite();
 pruefe('Formular geht an options.php', str_contains($html, 'action="options.php"') && str_contains($html, 'option_page'));
+pruefe('Meldung nach dem Speichern', str_contains($html, '<!--meldung-->'));
 pruefe('Shop ausgegraut ohne WooCommerce', (bool) preg_match('/<option value="shop"[^>]*disabled/', $html));
 welt(['divi' => '<script>']);
 pruefe('Ausgabe maskiert', ! str_contains(seite(), '<script>'));

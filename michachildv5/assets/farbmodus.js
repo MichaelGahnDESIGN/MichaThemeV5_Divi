@@ -5,12 +5,19 @@
   var gemerkt = null;
   try { gemerkt = localStorage.getItem('mc5-modus'); } catch (e) {} // privates Fenster
 
-  function setze(m) { wurzel.setAttribute('data-mc5', m); }
+  // Zustand für Vorleseprogramme
+  function ansage() {
+    var an = String(wurzel.getAttribute('data-mc5') === 'dunkel');
+    document.querySelectorAll('.mc5-modus').forEach(function (k) { k.setAttribute('aria-pressed', an); });
+  }
+  function setze(m) { wurzel.setAttribute('data-mc5', m); ansage(); }
   function passt(m) { return m === 'hell' || m === 'dunkel'; }
 
   if (passt(gemerkt)) setze(gemerkt);
   else if (passt(start)) setze(start);
   else setze(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell');
+
+  document.addEventListener('DOMContentLoaded', ansage); // Script sitzt im Kopf
 
   document.addEventListener('click', function (e) {
     var knopf = e.target.closest ? e.target.closest('.mc5-modus') : null;

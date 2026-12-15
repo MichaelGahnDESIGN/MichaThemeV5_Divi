@@ -19,11 +19,6 @@
   --mc5-leise:#b4b8be;
   --mc5-rot:#c9282c;
   --mc5-rot-text:#ff7f82;
-  color-scheme:dark;
 }
 
-/* Seite nur umfärben wenn Farbmodus an */
-:root[data-mc5] body{
-  background-color:var(--mc5-bg);
-  color:var(--mc5-text);
-}
+/* body NICHT umfärben, Divi Flächen bleiben weiß - kommt mit den Vorlagen */
