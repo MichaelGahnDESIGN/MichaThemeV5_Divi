@@ -34,6 +34,7 @@ function mc5_vorlagen_anlegen(): int
         update_post_meta($id, '_mc5_vorlage', $name);
         update_post_meta($id, '_et_pb_use_builder', 'on');
         update_post_meta($id, '_et_pb_built_for_post_type', 'page');
+        update_post_meta($id, '_et_pb_template_type', 'section'); // haben Divis eigene Einträge auch
         wp_set_object_terms($id, 'section', 'layout_type');
         wp_set_object_terms($id, 'non_global', 'scope');
         wp_set_object_terms($id, 'regular', 'module_width');

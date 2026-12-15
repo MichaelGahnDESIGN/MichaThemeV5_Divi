@@ -54,7 +54,7 @@ Fertig.
 3. **Abschnitt hinzufügen → Aus Bibliothek hinzufügen** und zum Beispiel „MC5 – Einstieg“ wählen.
 4. Texte anpassen und speichern.
 
-Es gibt: Header (mit Hell/Dunkel-Knopf), Einstieg, drei Karten und Footer. Für Header und Footer auf allen Seiten nimmst du Divis **Theme Builder** und fügst dort die Vorlage ein.
+Es gibt: Header (mit Hell/Dunkel-Knopf), Einstieg, drei Karten und Footer. Die Menünamen können je nach Divi-Version und Sprache etwas anders heißen.
 
 ### Knopf zum Umschalten für Besucher
 

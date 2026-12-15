@@ -24,7 +24,7 @@ pruefe('Header hat den Hell/Dunkel Knopf', str_contains($kopf, '"class":"mc5-mod
 function get_posts(array $a): array { return isset($GLOBALS['bib'][$a['meta_value']]) ? [1] : []; }
 function wp_slash($x) { return $x; }
 function wp_insert_post(array $p) { $GLOBALS['neu'] = $p; return ++$GLOBALS['id']; }
-function update_post_meta($id, string $k, $v): void { if ($k === '_mc5_vorlage') { $GLOBALS['bib'][$v] = $id; } }
+function update_post_meta($id, string $k, $v): void { $GLOBALS['meta'][$k] = $v; if ($k === '_mc5_vorlage') { $GLOBALS['bib'][$v] = $id; } }
 function wp_set_object_terms($id, $slug, string $tax): void { $GLOBALS['terms'][$tax] = $slug; }
 function post_type_exists(string $t): bool { return $GLOBALS['typ'] ?? true; }
 function get_stylesheet_directory(): string { return __DIR__ . '/../michachildv5'; }
@@ -34,6 +34,7 @@ $GLOBALS['id']  = 0;
 pruefe('Vier Vorlagen neu angelegt', mc5_vorlagen_anlegen() === 4);
 pruefe('Zweiter Klick legt nix doppelt an', mc5_vorlagen_anlegen() === 0);
 pruefe('Als Divi Bibliothek Abschnitt', $GLOBALS['neu']['post_type'] === 'et_pb_layout' && str_starts_with($GLOBALS['neu']['post_title'], 'MC5 ') && $GLOBALS['terms'] === ['layout_type' => 'section', 'scope' => 'non_global', 'module_width' => 'regular']);
+pruefe('Typ wie bei Divis eigenen Bibliothek Einträgen', ($GLOBALS['meta']['_et_pb_template_type'] ?? '') === 'section');
 $GLOBALS['bib'] = [];
 $GLOBALS['typ'] = false;
 pruefe('Ohne Divi Bibliothek passiert nix', mc5_vorlagen_anlegen() === 0);
