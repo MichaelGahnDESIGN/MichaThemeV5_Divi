@@ -43,9 +43,9 @@ Fertig.
 1. Öffne in WordPress: **Design → MichaChildV5**.
 2. **Was baust du?** Wähle Website, Landingpage oder Shop. „Shop“ geht nur, wenn das Plugin WooCommerce aktiv ist. Noch merkt sich das Theme nur deine Wahl, fertige Vorlagen dazu folgen.
 3. **Hell und dunkel:** Am Anfang steht „Aus“, dann bleibt alles wie in Divi.
+4. Klicke **Speichern**.
 
 > **Noch eingeschränkt:** Der Umschalter ändert bisher nur die Farbwerte des Themes (`--mc5-…`), **nicht** die ganze Seite. Das kommt mit den fertigen Vorlagen.
-4. Klicke **Speichern**.
 
 ### Knopf zum Umschalten für Besucher
 
