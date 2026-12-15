@@ -3,8 +3,9 @@
 Ein Zusatz-Design („Child-Theme“) für **Divi 5** in WordPress.
 Farben: Schwarz, Weiß und Rot.
 
-> **Stand: in Arbeit.** Es gibt noch keine fertige Version zum Herunterladen.
-> Das Grundgerüst steht, die Gestaltung folgt.
+> **Version 0.1.0, erste Ausgabe.** Geprüft mit Divi 5.16.0. Noch früh: erst auf einer Testseite ausprobieren und vorher eine Sicherung machen.
+
+**Download:** [neueste Version](https://github.com/MichaelGahnDESIGN/MichaThemeV5_Divi/releases/latest)
 
 ## Was ist ein Child-Theme?
 
@@ -32,7 +33,7 @@ Deine Anpassungen bleiben so erhalten, wenn Divi ein Update bekommt.
 
 ### Teil 2: Das Child-Theme
 
-1. Lade die Datei `michachildv5.zip` herunter (gibt es, sobald die erste Version erschienen ist, unter „Releases“ rechts auf dieser Seite).
+1. Lade die Datei `michachildv5.zip` unter [Releases](https://github.com/MichaelGahnDESIGN/MichaThemeV5_Divi/releases/latest) herunter.
 2. Öffne wieder **Design → Themes → Theme hinzufügen → Theme hochladen**.
 3. Wähle die Datei, klicke **Jetzt installieren**, dann **Aktivieren**.
 
@@ -41,7 +42,7 @@ Fertig.
 ## Einrichten
 
 1. Öffne in WordPress: **Design → MichaChildV5**.
-2. **Was baust du?** Wähle Website, Landingpage oder Shop. „Shop“ geht nur, wenn das Plugin WooCommerce aktiv ist. Noch merkt sich das Theme nur deine Wahl, die Wahl ändert nur, welche Vorlagen dir empfohlen werden.
+2. **Was baust du?** Wähle Website, Landingpage oder Shop. „Shop“ geht nur, wenn das Plugin WooCommerce aktiv ist. Die Wahl ändert nur, welche Vorlagen dir empfohlen werden.
 3. **Hell und dunkel:** Am Anfang steht „Aus“, dann bleibt alles wie in Divi.
 4. Klicke **Speichern**.
 

@@ -9,4 +9,4 @@
 
 ## Unterstützte Versionen
 
-Solange es noch keine veröffentlichte Version gibt, wird nur der aktuelle Stand auf `main` gepflegt.
+Gepflegt wird die neueste veröffentlichte Version.

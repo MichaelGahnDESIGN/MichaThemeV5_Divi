@@ -1,6 +1,6 @@
 # Änderungen
 
-## 0.1.0 (noch nicht veröffentlicht)
+## 0.1.0 (15.12.2026)
 
 - Grundgerüst des Child-Themes für Divi 5
 - Prüfung beim Aktivieren: ist Divi älter als 5, wird zurück auf das vorherige Theme geschaltet und ein Hinweis gezeigt
