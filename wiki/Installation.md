@@ -20,7 +20,7 @@ Sichere deine Seite, bevor du etwas änderst. Die meisten Webhoster haben dafür
 
 ## Schritt 4: Child-Theme installieren
 
-1. `michachildv5.zip` herunterladen. Noch gibt es keine fertige Version.
+1. [`michachildv5.zip` herunterladen](https://github.com/MichaelGahnDESIGN/MichaThemeV5_Divi/releases/latest/download/michachildv5.zip). Nicht entpacken!
 2. Wieder **Theme hinzufügen**, **Theme hochladen**.
 3. Datei auswählen, **Jetzt installieren**, **Aktivieren**.
 
@@ -28,3 +28,9 @@ Sichere deine Seite, bevor du etwas änderst. Die meisten Webhoster haben dafür
 
 Öffne deine Seite im Browser. Sieht sie normal aus, bist du fertig.
 Wenn nicht: unter **Design → Themes** wieder dein altes Theme aktivieren.
+
+## Schritt 6: Vorlagen holen
+
+1. **Design → MichaChildV5** öffnen.
+2. **„Vorlagen in die Divi-Bibliothek legen“** klicken.
+3. Im Divi Builder: **Abschnitt einfügen → Aus Bibliothek hinzufügen** und eine Vorlage mit „MC5“ wählen, zum Beispiel „MC5 – Einstieg“.
