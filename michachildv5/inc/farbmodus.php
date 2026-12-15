@@ -5,17 +5,15 @@ defined('ABSPATH') || exit;
 
 function mc5_farbmodus_einbinden(): void
 {
-    // Visual Builder in Ruhe lassen
-    if (function_exists('et_core_is_fb_enabled') && et_core_is_fb_enabled()) {
-        return;
-    }
     $uri     = get_stylesheet_directory_uri() . '/assets/';
     $version = (string) wp_get_theme(get_stylesheet())->get('Version');
 
     wp_enqueue_style('mc5-farben', $uri . 'farben.css', [], $version);
 
-    $modus = mc5_einstellungen()['modus'];
-    if ($modus === 'aus') {
+    // im Visual Builder nur die Farbwerte (sonst sind die Vorlagen dort farblos), kein Schalter
+    $builder = function_exists('et_core_is_fb_enabled') && et_core_is_fb_enabled();
+    $modus   = mc5_einstellungen()['modus'];
+    if ($builder || $modus === 'aus') {
         return;
     }
     // im Kopf damit nix aufblitzt

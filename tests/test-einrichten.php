@@ -38,7 +38,9 @@ foreach ([
 }
 pruefe('Theme färbt die Seite nicht um (Divi Flächen bleiben weiß)', ! preg_match('/\bbody\b[^{}]*\{/', $css));
 
-foreach (['einstellungen', 'seite', 'farbmodus'] as $datei) {
+function admin_url(string $p = ''): string { return 'https://example.test/wp-admin/' . $p; }
+function wp_nonce_field(string $a): void { echo '<input name="_wpnonce" value="' . $a . '">'; }
+foreach (['einstellungen', 'seite', 'farbmodus', 'vorlagen'] as $datei) {
     if (! is_file("$theme/inc/$datei.php")) {
         pruefe("inc/$datei.php fehlt", false);
         return;
@@ -97,7 +99,7 @@ function geladen(array $welt): array
     return [array_keys($GLOBALS['wp']['css']), array_keys($GLOBALS['wp']['js'])];
 }
 pruefe('Aus: nur Variablen, kein Skript', geladen([]) === [['mc5-farben'], []]);
-pruefe('Builder offen: gar nichts', geladen(['builder' => true, 'optionen' => ['michachildv5' => ['modus' => 'dunkel']]]) === [[], []]);
+pruefe('Builder offen: Farbwerte ja, Schalter nein', geladen(['builder' => true, 'optionen' => ['michachildv5' => ['modus' => 'dunkel']]]) === [['mc5-farben'], []]);
 pruefe('Dunkel: CSS und Skript', geladen(['optionen' => ['michachildv5' => ['modus' => 'dunkel']]]) === [['mc5-farben'], ['mc5-farbmodus']]);
 pruefe('Skript im Kopf, mit Theme Version', $GLOBALS['wp']['js']['mc5-farbmodus'][1] === '1.0' && $GLOBALS['wp']['js']['mc5-farbmodus'][2] === false);
 pruefe('Modus geht ans Skript', $GLOBALS['wp']['inline']['mc5-farbmodus'] === ['window.mc5Modus="dunkel";', 'before']);

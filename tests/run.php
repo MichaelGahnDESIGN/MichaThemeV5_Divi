@@ -135,6 +135,7 @@ aktivieren(new WP_Theme('vorher'));
 pruefe('Ajax: erstmal nichts', $GLOBALS['wp']['gewechselt'] === []);
 
 require __DIR__ . '/test-einrichten.php';
+require __DIR__ . '/test-vorlagen.php';
 
 echo PHP_EOL . ($anzahl - $fehler) . '/' . $anzahl . ' Tests grün' . PHP_EOL;
 exit($fehler === 0 ? 0 : 1);

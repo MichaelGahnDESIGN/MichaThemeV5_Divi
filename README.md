@@ -41,11 +41,20 @@ Fertig.
 ## Einrichten
 
 1. Öffne in WordPress: **Design → MichaChildV5**.
-2. **Was baust du?** Wähle Website, Landingpage oder Shop. „Shop“ geht nur, wenn das Plugin WooCommerce aktiv ist. Noch merkt sich das Theme nur deine Wahl, fertige Vorlagen dazu folgen.
+2. **Was baust du?** Wähle Website, Landingpage oder Shop. „Shop“ geht nur, wenn das Plugin WooCommerce aktiv ist. Noch merkt sich das Theme nur deine Wahl, die Vorlagen sind vorerst für alle gleich.
 3. **Hell und dunkel:** Am Anfang steht „Aus“, dann bleibt alles wie in Divi.
 4. Klicke **Speichern**.
 
-> **Noch eingeschränkt:** Der Umschalter ändert bisher nur die Farbwerte des Themes (`--mc5-…`), **nicht** die ganze Seite. Das kommt mit den fertigen Vorlagen.
+> **Gut zu wissen:** Der Umschalter ändert nur, was die Theme-Farben benutzt, zum Beispiel die Vorlagen unten. Selbst gesetzte Divi-Farben bleiben, wie sie sind.
+
+### Vorlagen benutzen
+
+1. Unter **Design → MichaChildV5** auf **„Vorlagen in die Divi-Bibliothek legen“** klicken.
+2. Eine Seite mit dem Divi Builder öffnen.
+3. **Abschnitt hinzufügen → Aus Bibliothek hinzufügen** und zum Beispiel „MC5 – Einstieg“ wählen.
+4. Texte anpassen und speichern.
+
+Es gibt: Header (mit Hell/Dunkel-Knopf), Einstieg, drei Karten und Footer. Für Header und Footer auf allen Seiten nimmst du Divis **Theme Builder** und fügst dort die Vorlage ein.
 
 ### Knopf zum Umschalten für Besucher
 

@@ -78,7 +78,7 @@ function mc5_seite_zeigen(): void
         echo '</select></td></tr>';
     }
     echo '</table>';
-    echo '<p>' . esc_html__('Zum Umschalten für Besucher: gib einem Divi-Button die CSS-Klasse mc5-modus. Er wirkt nur, wenn hier nicht „Aus“ steht, und ändert vorerst nur die Farbwerte --mc5-…, noch nicht die ganze Seite.', 'michachildv5') . '</p>';
+    echo '<p>' . esc_html__('Zum Umschalten für Besucher: gib einem Divi-Button die CSS-Klasse mc5-modus. Er wirkt nur, wenn hier nicht „Aus“ steht, und ändert nur, was die Theme-Farben --mc5-… benutzt (zum Beispiel die Vorlagen).', 'michachildv5') . '</p>';
     submit_button();
     echo '</form>';
 
@@ -91,5 +91,7 @@ function mc5_seite_zeigen(): void
             esc_html($p['ok'] ? __('In Ordnung', 'michachildv5') : __('Bitte ändern', 'michachildv5'))
         );
     }
-    echo '</tbody></table></div>';
+    echo '</tbody></table>';
+    mc5_vorlagen_zeigen();
+    echo '</div>';
 }
