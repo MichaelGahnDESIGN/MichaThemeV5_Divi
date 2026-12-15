@@ -28,12 +28,20 @@ function mc5_pruefungen(): array
 {
     $divi = (string) wp_get_theme(get_template())->get('Version');
     $shop = mc5_hat_shop();
+    // Google Fonts in Divi, ohne Eintrag sind sie an
+    $google = get_option('et_google_api_settings');
+    $aus    = is_array($google) && ($google['use_google_fonts'] ?? '') === 'false';
 
     return [
         [
             'name' => __('Divi-Version', 'michachildv5'),
             'ok'   => mt_divi_ist_neu_genug($divi),
             'text' => $divi,
+        ],
+        [
+            'name' => 'Google Fonts',
+            'ok'   => $aus,
+            'text' => $aus ? __('in Divi ausgeschaltet', 'michachildv5') : __('in den Divi-Optionen ausschalten', 'michachildv5'),
         ],
         [
             'name' => 'WooCommerce',

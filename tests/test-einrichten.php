@@ -76,6 +76,19 @@ pruefe('Shop ausgegraut ohne WooCommerce', (bool) preg_match('/<option value="sh
 welt(['divi' => '<script>']);
 pruefe('Ausgabe maskiert', ! str_contains(seite(), '<script>'));
 
+/* Google Fonts, Option an echtem Divi 5.16 gemessen */
+function fonts($wert): bool
+{
+    welt($wert === null ? [] : ['optionen' => ['et_google_api_settings' => ['use_google_fonts' => $wert]]]);
+    foreach (mc5_pruefungen() as $p) {
+        if ($p['name'] === 'Google Fonts') { return $p['ok']; }
+    }
+    return false;
+}
+pruefe('Google Fonts aus => in Ordnung', fonts('false') === true);
+pruefe('Google Fonts an => bitte ändern', fonts('on') === false);
+pruefe('Nie gespeichert => bitte ändern (Divi Standard ist an)', fonts(null) === false);
+
 /* Farbmodus einbinden */
 function geladen(array $welt): array
 {
