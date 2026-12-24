@@ -3,7 +3,7 @@
 Ein Zusatz-Design („Child-Theme“) für **Divi 5** in WordPress.
 Farben: Schwarz, Weiß und Rot.
 
-> **Version 0.1.0, erste Ausgabe.** Geprüft mit Divi 5.16.0. Noch früh: erst auf einer Testseite ausprobieren und vorher eine Sicherung machen.
+> **Version 0.1.1.** Geprüft mit Divi 5.16.0. Noch früh: erst auf einer Testseite ausprobieren und vorher eine Sicherung machen.
 
 **Download:** [neueste Version](https://github.com/MichaelGahnDESIGN/MichaThemeV5_Divi/releases/latest)
 

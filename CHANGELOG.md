@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.1.1 (25.12.2026)
+
+- Lizenzhinweis (MGD-HINWEISE.md) und LICENSE liegen im Paket
+- Auf der Woo-Demo mit Divi 5.16.0 geprüft: Aktivieren, 12 Vorlagen in die Bibliothek (zweiter Klick legt nichts doppelt an), Einrichtungsseite lädt
+
 ## 0.1.0 (15.12.2026)
 
 - Grundgerüst des Child-Themes für Divi 5

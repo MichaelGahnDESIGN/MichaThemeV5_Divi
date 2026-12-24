@@ -64,7 +64,7 @@ pruefe "Divi 5: Child bleibt aktiv" "$(wpc option get stylesheet)" "michachildv5
 pruefe "Divi 5: kein Hinweis" "$(printf '%s' "$AUSGABE" | grep -c 'elegantthemes.com' || true)" "0"
 
 SEITE="$(docker exec "$ID-wp" curl -s -H 'Host: localhost' http://127.0.0.1/)"
-pruefe "style.css mit eigener Version" "$(printf '%s' "$SEITE" | grep -c 'michachildv5/style.css?ver=0.1.0' || true)" "1"
+pruefe "style.css mit eigener Version" "$(printf '%s' "$SEITE" | grep -c 'michachildv5/style.css?ver=0.1.1' || true)" "1"
 
 # Einstellungen speichern + Seite in echtem WP
 AUSGABE="$(wpc --user=1 eval 'require_once ABSPATH . "wp-admin/includes/admin.php"; mc5_option_anmelden();
