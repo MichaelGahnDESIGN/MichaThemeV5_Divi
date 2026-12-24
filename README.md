@@ -107,3 +107,10 @@ Eine `theme.json` hat das Child-Theme absichtlich noch nicht: Divi bringt eine e
 - Sicherheitslücke gefunden? Siehe [SECURITY.md](SECURITY.md).
 
 Von [Michael Gahn DESIGN](https://michael-gahn.de)
+
+
+## Lizenzvertrag und Dienste
+
+Lizenz: GPL-2.0-or-later, siehe `LICENSE`. Hinweise zu Marke, Namensnennung und dem offiziellen Update-Service: `MGD-HINWEISE.md`. Updates und Support gibt es optional über ein Konto auf https://theme.michael-gahn.de (Bedingungen: /nutzungsbedingungen). Ohne Konto läuft das Produkt weiter.
+
+_Keine Rechtsberatung._
