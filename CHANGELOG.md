@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.2 (30.12.2026)
+
+- Lizenz- und Hinweisdateien auf den Stand vom 30.12.2026 gebracht. An den Funktionen ändert sich nichts.
+
 ## 0.1.1 (25.12.2026)
 
 - Lizenzhinweis (MGD-HINWEISE.md) und LICENSE liegen im Paket
